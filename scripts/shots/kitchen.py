@@ -51,6 +51,10 @@ class Kitchen:
         for i,(x,m) in enumerate(((2.4,"5E7A2A"),(2.75,"7A2A1A"),(3.05,"C9963A"))):D.lathe((x,17.5,2.55),[(.12,0),(.13,.03),(.13,.5),(.05,.68),(.05,.9),(.065,.9),(.065,.97),(0,.97)],mat(m,.15,coat=.8),18)
         k.lights()
     def lights(k):
-        import bpy
+        import bpy;k.L=[]
         for x,y,e in((-3,15.5,330),(3,15.5,330),(0,20.4,420)):
-            l=bpy.data.lights.new("kl",'AREA');l.energy=e;l.color=(1,.90,.76);l.shape='RECTANGLE';l.size,l.size_y=3.2,.5;o=bpy.data.objects.new("kl",l);o.location=(x,y,8.8);k.D.c.col.objects.link(o);k.D.box((x,y,8.95),(3.4,.6,.1),mat("FFF3DC",.5,emit=4),.02)
+            l=bpy.data.lights.new("kl",'AREA');l.energy=e;l.color=(1,.90,.76);l.shape='RECTANGLE';l.size,l.size_y=3.2,.5;o=bpy.data.objects.new("kl",l);o.location=(x,y,8.8);k.D.c.col.objects.link(o);k.L.append((l,e));k.D.box((x,y,8.95),(3.4,.6,.1),mat("FFF3DC",.5,emit=4),.02)
+    def power(k,v,col=(1,.90,.76)):
+        """dim or switch off the kitchen ceiling lights"""
+        for l,e in k.L:l.energy=e*v;l.color=col
+        mat("FFF3DC",.5,emit=4).node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value=4*v

@@ -1,5 +1,5 @@
 """The Golden Pan dining room."""
-import bpy,math,random
+import bpy,math,random,mathutils
 from mathutils import Vector
 import cast
 from cast import mat,srgb,SUB,SOL
@@ -53,12 +53,15 @@ class Set:
             for q in(-1,1):
                 b=a+q*.40;s.box((x+1.12*math.cos(b),y+1.12*math.sin(b),H+.012),(.42,.028,.014),mat("C9CCD2",.2,metal=1),.005,a)
     def chair(s,x,y,rz):
-        c,n=math.cos(rz),math.sin(rz);P=lambda a,b:(x+a*c-b*n,y+a*n+b*c);RED=mat("7A1A22",.55,"noise",30,.1)
+        n0=set(s.c.col.objects);c,n=math.cos(rz),math.sin(rz);P=lambda a,b:(x+a*c-b*n,y+a*n+b*c);RED=mat("7A1A22",.55,"noise",30,.1)
         s.box((*P(0,0),.72),(1.7,1.5,.14),s.WD,.05,rz);s.box((*P(0,-.0),.83),(1.55,1.35,.16),RED,.07,rz)
         for a in(-.75,.75):
             for b in(-.65,.65):s.box((*P(a,b),.35),(.13,.13,.7),s.WD,.02,rz)
             s.box((*P(a,.72),2.0),(.14,.13,2.6),s.WD,.04,rz)
         s.box((*P(0,.72),3.2),(1.65,.15,.3),s.WL,.06,rz);s.box((*P(0,.72),2.25),(1.2,.13,1.3),RED,.06,rz)
+        h=bpy.data.objects.new("chair",None);s.c.col.objects.link(h)
+        for o in set(s.c.col.objects)-n0-{h}:o.parent=h
+        return h
     def pendant(s,x,y,z=7.2,e=170):
         B=mat("1E1B1A",.35,metal=.8);s.c.tube([(x,y,12),(x,y,z+.7)],.025,B,"set");s.lathe((x,y,z),[(.06,.72),(.14,.68),(.20,.5),(.62,.05),(.66,0),(.64,.0),(.60,.05),(.17,.47),(0,.5)],B);s.lathe((x,y,z),[(.655,-.01),(.67,.02),(.655,.04)],s.G);s.c.ball((x,y,z+.12),.17,mat("FFD9A0",.5,emit=14),"set",n=14)
         l=bpy.data.lights.new("p",'SPOT');l.energy=e*6;l.color=(1,.72,.42);l.spot_size=2.2;l.spot_blend=.8;l.shadow_soft_size=.35;o=bpy.data.objects.new("p",l);o.location=(x,y,z-.1);s.c.col.objects.link(o)
@@ -79,22 +82,30 @@ class Set:
     def build(s):
         g=s.glass=bpy.data.materials.new("glass");g.use_nodes=True;b=g.node_tree.nodes["Principled BSDF"];b.inputs["Base Color"].default_value=(.95,.97,1,1);b.inputs["Roughness"].default_value=.05;b.inputs["Alpha"].default_value=.28;b.inputs["Coat Weight"].default_value=1
         X,Y,Y0,H=15,12,-13,12;B=brick();s.box((0,-.5,-.1),(30,25,.2),carpet(),0)
-        for a,b_,n in(((-X,Y),(X,Y),(0,-1)),((-X,Y0),(-X,Y),(1,0)),((X,Y0),(X,Y),(-1,0))):s.wall(a,b_,H,B)
+        for a,b_,n in(((-X,Y),(-2.12,Y),(0,-1)),((2.12,Y),(X,Y),(0,-1)),((-X,Y0),(-X,Y),(1,0)),((X,Y0),(X,Y),(-1,0))):s.wall(a,b_,H,B)
         s.wains((-X,Y),(-2.3,Y),(0,-1));s.wains((2.3,Y),(X,Y),(0,-1));s.wains((-X,Y0),(-X,Y),(1,0));s.wains((X,Y0),(X,Y),(-1,0))
         s.box((0,-.5,H+.1),(30,25,.2),wood("2A170D","45291A",.6),0)
         for y in(-9,-4,1,6,11):s.box((0,y,H-.25),(30,.6,.6),s.WD,.05)
+        s.c.obj([(-2.12,Y,6.8),(2.12,Y,6.8),(2.12,Y,H),(-2.12,Y,H)],[(0,1,2,3)],B,'set',uv=[(12.88,6.8),(17.12,6.8),(17.12,H),(12.88,H)],smooth=False);s.door={}
         # swinging kitchen doors
         ST=mat("9AA0A6",.35,metal=.9);D=mat("7E1B24",.45,"noise",14,.05);s.box((0,Y-.12,7.15),(4.9,.35,.45),s.WL,.06)
         for q in(-1,1):
-            s.box((q*2.35,Y-.12,3.5),(.45,.35,7),s.WL,.06);s.box((q*1.03,Y-.1,3.42),(2.0,.16,6.8),D,.04);s.box((q*1.03,Y-.2,.85),(1.8,.05,1.3),ST,.02);s.box((q*.35,Y-.21,3.3),(.28,.05,.9),ST,.02)
+            s.box((q*2.35,Y-.12,3.5),(.45,.35,7),s.WL,.06);n0=set(s.c.col.objects);s.box((q*1.03,Y-.1,3.42),(2.0,.16,6.8),D,.04);s.box((q*1.03,Y-.2,.85),(1.8,.05,1.3),ST,.02);s.box((q*.35,Y-.21,3.3),(.28,.05,.9),ST,.02)
             V=[(q*1.03+.50*math.cos(a)*r,Y-.2-(.05 if r==1 else 0),4.9+.50*math.sin(a)*r) for r in(1.12,1,.9) for a in[2*math.pi*i/32 for i in range(32)]];s.c.obj(V,[(k*32+i,k*32+(i+1)%32,(k+1)*32+(i+1)%32,(k+1)*32+i) for k in(0,1) for i in range(32)],ST,"set")
             s.c.obj([(q*1.03+.46*math.cos(a),Y-.21,4.9+.46*math.sin(a)) for a in[2*math.pi*i/32 for i in range(32)]],[tuple(range(32))],mat("FFE3B5",.4,emit=1.6),"set")
+            h=bpy.data.objects.new("hinge",None);h.location=(q*2.06,Y-.1,0);s.c.col.objects.link(h);s.door[q]=h
+            for o in set(s.c.col.objects)-n0-{h}:o.parent=h;o.matrix_parent_inverse=mathutils.Matrix.Translation(h.location).inverted()
         s.text("KITCHEN",(0,Y-.33,7.15),(math.pi/2,0,0),.36,s.G)
         s.text("The Golden Pan",(-8.2,Y-.12,8.6),(math.pi/2,0,0),1.05,s.G,.06);s.text("The Golden Pan",(X-.12,1.5,8.7),(math.pi/2,0,-math.pi/2),1.0,s.G,.06)
         for i,(p,n) in enumerate((((-5.6,Y,5.6),(0,-1)),((-11,Y,5.6),(0,-1)),((5.6,Y,5.8),(0,-1)),((11,Y,5.8),(0,-1)),((-X,6,5.8),(1,0)),((-X,-3.5,5.8),(1,0)),((X,6.2,5.6),(-1,0)),((X,-3.6,5.6),(-1,0)))):s.frame(p,(*n,0),2.3,1.8,i)
         for p,n in(((-3.5,Y,5.9),(0,-1)),((3.5,Y,5.9),(0,-1)),((8.3,Y,5.9),(0,-1)),((-8.3,Y,5.9),(0,-1)),((-X,1.2,5.9),(1,0)),((X,1.2,5.9),(-1,0)),((X,-6.5,5.9),(-1,0)),((-X,-6.5,5.9),(1,0))):s.sconce(p,(*n,0))
         for x,y in((-3.9,10.9),(4.0,10.9),(-13.8,10.7),(13.8,10.7)):s.plant(x,y)
-        for x in(-9,-3,3,9):
-            V=[];# windows on the left wall
-        for y in(-9.3,1.3,9.0):
-            pass
+        # street side: windows onto the night and the front door
+        s.wall((X,Y0),(-X,Y0),H,B);s.wains((X,Y0),(2.2,Y0),(0,1));s.wains((-2.2,Y0),(-X,Y0),(0,1));NI=mat("20304F",.12,emit=.55,coat=.6)
+        for x in(-10.2,-5.4,5.4,10.2):
+            s.box((x,Y0+.06,5.7),(3.6,.10,3.9),NI,0)
+            for q in(-1,0,1):s.box((x+q*1.8,Y0+.16,5.7),(.2,.2,4.1),s.WL,.03)
+            for q in(-1,.1,1):s.box((x,Y0+.16,5.7+q*2.0),(3.8,.2,.2),s.WL,.03)
+            for q in(-1,1):s.box((x+q*2.25,Y0+.3,5.6),(.75,.22,4.7),mat("6E1420",.85,"diag",9,.8),.08)
+            s.c.tube([(x-2.7,Y0+.3,8.0),(x+2.7,Y0+.3,8.0)],.06,s.G,"set")
+        s.box((0,Y0+.10,3.5),(3.4,.2,7.0),s.WL,.05);s.box((0,Y0+.18,3.3),(2.7,.16,6.3),s.WD,.05);s.box((0,Y0+.27,4.6),(1.7,.05,2.6),NI,.02);s.c.ball((.95,Y0+.36,3.1),.13,s.G,"set",n=14)

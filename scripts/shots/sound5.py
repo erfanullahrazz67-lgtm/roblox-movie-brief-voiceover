@@ -1,0 +1,10 @@
+import sys;from snd import *
+m=Mix(19.4);m.voice("shot05_jace_take2",.35,.8);m.voice("shot06_critic_take2",7.6,.75,.05);m.voice("shot07_dad_take3",11.75,.85,-.1);m.voice("shot08_milo_take2",16.0,.7)
+m.tone();m.crowd([(0,.06),(.8,.03),(4.6,.03),(5.4,.012),(6.7,.0),(11.6,0)]);m.jazz(0,6.7,1);m.jazz(11.95,15.6,1.15)
+for a,p in((.3,.5),(1.5,-.6),(5.35,.1),(5.7,.1),(7.55,.1)):m.clink(a,.03,p)
+for i in range(4):m.thump(.15+i*.42,.10,95,0)
+m.cloth(.5,.7);m.cloth(4.3,.7);m.cheer(11.55,16.3,.17);m.door(12.0,.04)
+for i in range(6):m.thump(11.7+.07*i,.07,70,-.6+.25*i)
+for i,(n,l) in enumerate(((57,1.6),(53,1.6),(50,3))):m.note("strings",n,15.9+i*1.0,l,.018)
+for n,a in((69,15.9),(65,16.9),(62,17.9),(57,18.5)):m.note("piano",n,a,1.2,.06)
+m.out(sys.argv[1])

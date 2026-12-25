@@ -121,7 +121,7 @@ class Char:
             s.obj(V,F,m,bone);s.bv[k]=BVHTree.FromPolygons(V,F);s.bb[(k if k in(8,9) else bone)]=([min(v[i] for v in V) for i in range(3)],[max(v[i] for v in V) for i in range(3)])
         for sd in(".L",".R"): # soft joint fillers hide gaps when elbows and knees bend
             for b,m,r in(("larm",sleeve,(.36,.31,.3)),("lleg",legs,(.36,.40,.3))):s.ball(s.J[b+sd],1,m,b+sd,r)
-            s.ball(s.J["uarm"+sd]+Vector((0,0,-.05)),1,sleeve,"chest",(.30,.28,.25))
+            s.ball(s.J["uarm"+sd]+Vector((0,0,-.05)),1,sleeve,"chest",(.22,.24,.22))
         if sole:
             for sd in(".L",".R"):
                 a,b=s.bb["foot"+sd];s.band((a[0]+b[0])/2,(a[1]+b[1])/2,0,.105,(b[0]-a[0])/2-.012,(b[1]-a[1])/2-.012,sole,"foot"+sd)

@@ -1,7 +1,7 @@
 """Sound for shots 9-10, all made from scratch: room chatter that dies away, footsteps, cloth, low tension tone, voices on top."""
 import numpy as np,subprocess,sys,wave,math
 SR=48000;T=12.4;N=int(SR*T);rng=np.random.default_rng(3);t=np.arange(N)/SR
-import os;A=os.path.join(os.path.dirname(os.path.abspath(__file__)),"../audio/voices/ep1/");OUT=sys.argv[1]
+A="/home/user/roblox-movie-brief-voiceover/audio/voices/ep1/";OUT=sys.argv[1]
 def voice(f,peak):
     b=subprocess.run(["ffmpeg","-v","error","-i",A+f+".mp3","-af","highpass=f=75,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,loudnorm=I=-17:TP=-2:LRA=9","-ar",str(SR),"-ac","1","-f","f32le","-"],capture_output=True).stdout
     x=np.frombuffer(b,np.float32).astype(float);return x*peak/np.abs(x).max()

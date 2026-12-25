@@ -1,12 +1,12 @@
 """Shots 9 and 10: Milo tells Dad the truth. Usage: scene9.py OUTDIR W H SPP frame frame ... (or a:b:step)"""
 import bpy,sys,math,json,os
-S=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,S)
+S="/tmp/claude-0/s/141189074397/scratchpad/scripts2";sys.path.insert(0,S)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import cast,dining
 from mathutils import Vector
 r=math.radians;FPS=30
 VO=[("milo","shot09_milo_take2",2.3),("dad","shot10_dad_take2",6.5)];CUT=[0,2.5,6.5,10.6,12.4]
-A=os.path.join(S,"../audio/voices/ep1/")
+A="/home/user/roblox-movie-brief-voiceover/audio/voices/ep1/"
 def visemes(f,t0):
     d=json.load(open(A+f+".json"));out=[];tag=False
     for c,a,b in zip(d["characters"],d["character_start_times_seconds"],d["character_end_times_seconds"]):

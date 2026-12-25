@@ -1,0 +1,13 @@
+# In This Town (20 vertical shorts)
+
+| File | What it is |
+| --- | --- |
+| `SCRIPTS.md` | All 20 scripts with timed shot lists, camera angles and narration |
+| `stories.py` | The same scripts as data. Edit the text here |
+| `voice.py` | Records the narrator (Kokoro, Apache 2.0) and times every word and camera cut |
+| `voice/` | Narration, caption files (`.srt`) and timing data for each story |
+| `make_scripts.py` | Rebuilds `SCRIPTS.md` and the captions after `voice.py` |
+| `town.py` | The 3D town for Blender: day, sunset, night and storm. No characters |
+| `town_still.py` | Test pictures of the town |
+
+Characters: waiting for reference pictures. The old cast in `scripts/shots/cast.py` is not used here.

@@ -89,7 +89,7 @@ def pose(t):
     for sd,q in((".L",1),(".R",-1)):step=tw(t,[(1.0,0),(1.4,1),(1.9,0)]) if q>0 else 0;B(dad,"uleg"+sd,-6*step,0,q*2);B(dad,"lleg"+sd,10*step);B(dad,"foot"+sd,-4*step)
     ang=tw(t,[(2.8,0),(3.8,.35),(5.3,.35),(5.8,.8),(6.6,.8),(7.0,.95)])
     m=mouth("dad",t);m["open"]*=1.05
-    F(dad,browAngry=ang,browUp=.5*(1-turn)+.35*you*(1-dish),blink=max(blink(t,[1.1,2.9,5.5,7.55,10.45]),.12+.16*lean),squint=.35*ang,lookD=.35*lean+.2*turn,smile=.9*(1-turn),frown=.55*ang,**m)
+    F(dad,browAngry=ang,browUp=.25*(1-turn)+.35*you*(1-dish),blink=max(blink(t,[1.1,2.9,5.5,7.55,10.45]),.12+.16*lean),squint=.35*ang,lookD=.35*lean+.2*turn,smile=1.2*(1-turn),open=.35*(1-turn)*(1+.4*math.sin(t*16))+m.pop("open"),frown=.55*ang,**m)
     # ---- Jace, smug by the table
     k1,k2,k3=idle(jace,t,5);jace.arm.location=(7.0,3.2,0);jace.arm.rotation_euler[2]=r(-62)
     B(jace,"hips",0,0,3+k3);B(jace,"chest",-2+k1,0,-3);B(jace,"head",-4+k1*.5,-6+k2,tw(t,[(7.0,0),(7.8,6)]));B(jace,"uarm.R",-16,0,-6);B(jace,"larm.R",-72+k1,38,0);B(jace,"uarm.L",-16,0,6);B(jace,"larm.L",-66-k1,-38,0)
@@ -105,8 +105,8 @@ def pose(t):
     wob=Vector((math.sin(t*.9)*.012,math.sin(t*1.2+1)*.012,math.sin(t*.7+2)*.012))
     if k==0:loc,tgt,ln,fo,fs=Vector((-.4+.5*e,-13.2+.9*e,4.7)),Vector((-.6+.45*e,0,3.35)),42,None,2.2
     if k==1:loc,tgt,ln,fo,fs=Vector((5.3-.6*e,-2.75+.1*e,5.35-.1*e)),Vector((-1.35,.42,3.95)),50,Vector((-1.2,0,4.5)),1.1
-    if k==2:loc,tgt,ln,fo,fs=Vector((-4.9+.5*e,-2.95+.1*e,4.25-.1*e)),Vector((1.45,.45,4.45-.1*e)),44,Vector((1.2,-.1,4.9)),1.1
-    if k==3:loc,tgt,ln,fo,fs=Vector((2.0-.35*e,-5.3+.25*e,4.0)),Vector((-1.25,.05,4.0-.08*e)),56,Vector((-.95,-.3,4.35)),1.0
+    if k==2:loc,tgt,ln,fo,fs=Vector((-4.7+.5*e,-3.35+.1*e,4.55-.1*e)),Vector((1.35,.35,4.5-.12*e)),44,Vector((1.2,-.1,4.9)),1.1
+    if k==3:loc,tgt,ln,fo,fs=Vector((2.35-.4*e,-4.3+.3*e,4.1)),Vector((-.75,.0,4.25-.1*e)),46,Vector((-.95,-.3,4.35)),1.1
     c.location=loc+wob;c.rotation_euler=(tgt-c.location).to_track_quat('-Z','Y').to_euler();c.data.lens=ln;c.data.dof.use_dof=True;c.data.dof.focus_distance=((fo or tgt)-c.location).length;c.data.dof.aperture_fstop=fs*.8
     for n,o in enumerate(RIG):
         P=LT[k][n];o.location=P[0];o.data.energy=P[1];o.rotation_euler=(Vector((P[2] if len(P)>2 else(0,0,4)))-o.location).to_track_quat('-Z','Y').to_euler()
@@ -118,7 +118,7 @@ for col,z in(((1,.84,.66),2.6),((.70,.80,1),4.5),((1,.70,.42),2.2)):
 LT=[[((-5,-8,9.5),850),((8,-9,6),260),((1,6.5,10),620)],[((1.2,-5.5,7.6),420,(-1.6,0,4.3)),((2.5,5.5,5.5),110,(-1.6,0,4.3)),((-5.5,3.8,8.6),620,(-1.6,0,4.3))],[((-2.4,-5.6,6.6),430,(1.8,0,4.8)),((-3.5,5,5),90,(1.8,0,4.6)),((6.2,3.6,9.4),720,(1.8,0,4.8))],[((1.2,-5.5,7.2),380,(-1.6,0,4.3)),((2.5,5.5,5.5),90,(-1.6,0,4.3)),((-5.5,3.8,8.6),560,(-1.6,0,4.3))]]
 for o in RIG:o.visible_camera=False
 out,W,H,spp=sys.argv[1],*map(int,sys.argv[2:5]);R=s.render;R.engine='CYCLES';cy=s.cycles;cy.samples=spp;cy.use_adaptive_sampling=True;cy.adaptive_threshold=.03;cy.use_denoising=True;cy.denoising_prefilter='FAST';cy.max_bounces=5;cy.diffuse_bounces=2;cy.glossy_bounces=2;cy.transparent_max_bounces=6;cy.caustics_reflective=cy.caustics_refractive=False;cy.sample_clamp_indirect=4;cy.use_light_tree=False
-R.use_persistent_data=True;R.threads_mode='FIXED';R.threads=int(os.environ.get("TH","4"));R.resolution_x,R.resolution_y=W,H;s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.15;R.image_settings.file_format='PNG'
+R.use_persistent_data=True;R.threads_mode='FIXED';R.threads=int(os.environ.get("TH","4"));R.resolution_x,R.resolution_y=W,H;s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.4;R.image_settings.file_format='PNG'
 import time
 for a in sys.argv[5:]:
     fr=range(*map(int,a.split(":"))) if ":" in a else[int(a)]

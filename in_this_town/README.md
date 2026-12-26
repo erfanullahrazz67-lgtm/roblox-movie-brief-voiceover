@@ -15,7 +15,7 @@
 | `sound.py` | Music bed and sound effects, mixed with the narration |
 | `make.py` | `make.py preview 1 2 3` or `make.py final 1 2 3` makes finished videos with captions and sound |
 | `check.py` | Contact sheet of chosen shots |
-| `previews/` | Low-res previews with stand-in characters |
+| `previews/`, `final/` | Where `make.py` puts the videos (not stored in git, they are large and can be rebuilt) |
 
 Needs: `pip install bpy scipy`, ffmpeg, the Inter font, and (for final renders without a graphics card) `mesa-vulkan-drivers`.
 

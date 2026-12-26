@@ -178,7 +178,7 @@ def _(s):
 def _(s):pole(s);s.p("poster",0,0,4.4,rz=180,sc=1.4);s.view(0,0,4.4,12,el=1,push=.7)
 @shot(18,12,"whoosh@.1 hit@.35 tick@.9")
 def _(s):
-    q=ease((s.t-.05)/.3);pole(s);s.p("poster",0,-.1,4.4,rz=180-180*q,sc=1.4);q>.6 and(s.p("silhouette",0,-.1,4.4,sc=1.4),s.text("YOU",0,-.3,4.95,.8,"FFFFFF"),clockt(s,0,-.3,3.0,10,0,.85));s.view(0,0,4.4,10,el=0,push=.62,crash=.35,snap=.2)
+    q=ease((s.t-.05)/.3);pole(s);s.p("poster",0,-.1,4.4,rz=180-180*q,sc=1.4);q>.6 and(s.p("silhouette",0,-.1,4.4,sc=1.4),s.text("YOU",0,-.3,4.95,.8,"FFFFFF"),clockt(s,0,-.3,3.0,10,0,.85));s.view(0,0,3.3,12,el=0,push=.8,crash=.35,snap=.2)
 # ============ 19 Sleep in a jar
 @shot(19,0,"ding@1.4 ding@2.4","night")
 def _(s):
@@ -255,4 +255,4 @@ def _(s):s.O=Vector((0,24,46-s.t*18));s.a("Mom",0,0,0,"flail shock",rx=-70,rz=0)
 def _(s):
     s.place("bigyard");s.p("pool",0,3,0);s.t<.5 and s.a("Mom",-1,3,0,"flail shock",rx=-60,z=14*(1-s.t/.5));q=(s.t-.45)/.9;0<q<1 and s.p("splash",-1,3,.6+1.5*sin(q*pi),sc=(1+1.5*q,1+1.5*q,1.6*sin(q*pi)+.01))
     if s.t>1.0:f=s.a("Mom",-1,2.4,-28*step(s.t,1.4,1.7),"angry point" if s.t>1.6 else "dead",z=-3.4+2.7*ease((s.t-1)/.4),fR=0,fL=0 if s.t<1.6 else 88,eL=2);[s.on(f,"head","sweat",(q*.4,-.6,.3-((s.t+q)*.7)%.8),sc=1.5) for q in(-1,1)]
-    s.a("Leo",2.4,-3.2,150 if s.t<2.2 else 20,"shock" if s.t<1.6 else "scared shrug");z=1.3-.25*max(0,s.t-2.5);s.t>1.2 and s.p("trophy",1.7,1.2,max(.6,z),ry=20,sc=1.5);s.view(.4,0,3.0,17,el=9,push=.88)
+    s.a("Leo",2.4,-3.2,150 if s.t<2.2 else 20,"shock" if s.t<1.6 else "scared shrug");z=1.3-.25*max(0,s.t-2.5);s.t>1.2 and s.p("trophy",1.7,1.2,max(.6,z),ry=20,sc=1.5);s.view(1.0,0,3.0,18,el=9,push=.92)

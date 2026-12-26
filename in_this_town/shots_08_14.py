@@ -116,7 +116,7 @@ def _(s):
 def _(s):s.place("office");s.p("desk",0,-.4,0,sc=(1.15,1,1));s.p("chair",0,2.0,.6,sc=1.6);s.a("Principal",0,1.6,0,"front angry",z=1.65,fL=50,fR=50,eL=50,eR=50);s.text("PRINCIPAL",0,-1.75,1.4,.6,"FFC83D");s.view(0,.5,3.7,12,el=-1,push=.62,crash=.35,snap=.2)
 @shot(10,2,"thump@.5 thump@1 thump@1.5")
 def _(s):
-    s.place("office");s.p("desk",0,-.4,0,sc=(1.15,1,1));s.p("papers",-.9,-.6,2.45);s.p("papers",1.0,-.6,2.45);q=abs(sin(s.t*pi*2/1.0));f=s.a("Principal",0,1.6,0,"angry talk",z=2.2,fR=60+50*q,eR=40);s.on(f,"handR","stampbig",(0,-.2,-.9),(0,0,0),1.0);s.text("BANNED",0,-1.75,1.5,.9,"FF4D4D");s.view(0,.2,3.8,11,el=6,push=.85)
+    s.place("office");s.p("desk",0,-.4,0,sc=(1.15,1,1));s.p("papers",-.9,-.6,2.45);s.p("papers",1.0,-.6,2.45);q=abs(sin(s.t*pi*2/1.0));f=s.a("Principal",0,1.6,0,"angry talk",z=2.2,fR=60+50*q,eR=40);s.on(f,"handR","stampbig",(0,-.2,-.9),(0,0,0),1.0);s.text("BANNED",0,5.8,8.6,1.5,"FF4D4D");s.view(0,.2,3.8,11,el=6,push=.85)
 @shot(10,3,"bell@.1 creak@.8 creak@1.6")
 def _(s):
     s.place("bigyard");s.p("slide",5.5,5,0);s.p("swing",-3.6,5,0)

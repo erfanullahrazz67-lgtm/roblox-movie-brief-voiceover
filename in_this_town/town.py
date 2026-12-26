@@ -8,7 +8,7 @@ _M={}
 def mat(h,rough=.6,emit=0,var=0,scale=1.5,metal=0,coat=0):
     k=(h,rough,emit,var,scale,metal,coat)
     if k in _M:return _M[k]
-    m=bpy.data.materials.new("t_"+h);m.use_nodes=True;t=m.node_tree;b=t.nodes["Principled BSDF"];c=srgb(h);b.inputs["Base Color"].default_value=c;b.inputs["Roughness"].default_value=rough;b.inputs["Metallic"].default_value=metal;b.inputs["Coat Weight"].default_value=coat
+    m=bpy.data.materials.new("t_"+h);m.use_nodes=True;m.diffuse_color=srgb(h);m.roughness=rough;t=m.node_tree;b=t.nodes["Principled BSDF"];c=srgb(h);b.inputs["Base Color"].default_value=c;b.inputs["Roughness"].default_value=rough;b.inputs["Metallic"].default_value=metal;b.inputs["Coat Weight"].default_value=coat
     if emit:b.inputs["Emission Color"].default_value=c;b.inputs["Emission Strength"].default_value=emit
     if var: # soft hand-painted color variation
         co=t.nodes.new("ShaderNodeNewGeometry");n=t.nodes.new("ShaderNodeTexNoise");n.inputs["Scale"].default_value=scale;n.inputs["Detail"].default_value=3;q=t.nodes.new("ShaderNodeValToRGB")
@@ -64,9 +64,10 @@ class Mesh:
         me=bpy.data.meshes.new(name);me.from_pydata([tuple(v) for v in s.V],[],s.F)
         for m in s.ms:me.materials.append(m)
         me.polygons.foreach_set("material_index",s.I);me.polygons.foreach_set("use_smooth",s.S);me.update();o=bpy.data.objects.new(name,me);col.objects.link(o);o.location=loc;o.rotation_euler[2]=r(rz);return o
+WIN=lambda:mat("7FD0F6",.12,coat=.6)
 WHITE,WOOD,GLASS,DARK=lambda:mat("FFF8EC",.55),lambda:mat("8A5632",.65),lambda:mat("7FD0F5",.12,coat=.6),lambda:mat("2B2D3A",.6)
 def window(g,x,y,z,w=2.0,h=2.4,lit=False,shut=None,box=False,seed=0):
-    g.box((x,y-.06,z),(w+.5,.34,h+.5),WHITE(),.07);g.box((x,y-.20,z),(w,.16,h),mat("FFD66B",.4,emit=1.6) if lit else GLASS(),.03);g.box((x,y-.27,z),(.13,.14,h),WHITE(),.03);g.box((x,y-.27,z+.1),(w,.14,.13),WHITE(),.03);g.box((x,y-.24,z-h/2-.3),(w+.8,.62,.2),WHITE(),.05)
+    g.box((x,y-.06,z),(w+.5,.34,h+.5),WHITE(),.07);g.box((x,y-.20,z),(w,.16,h),WIN(),.03);g.box((x,y-.27,z),(.13,.14,h),WHITE(),.03);g.box((x,y-.27,z+.1),(w,.14,.13),WHITE(),.03);g.box((x,y-.24,z-h/2-.3),(w+.8,.62,.2),WHITE(),.05)
     if shut:
         for q in(-1,1):
             g.box((x+q*(w/2+.62),y-.10,z),(.72,.2,h+.3),shut,.05)
@@ -98,7 +99,7 @@ def house(col,name,loc,rz,w=11,d=9,floors=2,wall="FF8A5C",roof="C0392B",dr="2E86
     for f in range(1,floors):
         for i,x in enumerate((-w*.27,w*.27) if w<13 else(-w*.33,0,w*.33)):window(g,x,y,f*fh+4.1,1.9,2.5,lit and R.random()<.7,D if w<13 else None,(f+i)%2==0,seed+i)
     for q in(-1,1): # side windows
-        for f in range(floors):g.box((q*(w/2+.05),0,f*fh+4.0),(.3,2.4,2.9),WHITE(),.07);g.box((q*(w/2+.17),0,f*fh+4.0),(.16,1.9,2.4),mat("FFD66B",.4,emit=1.6) if lit else GLASS(),.03)
+        for f in range(floors):g.box((q*(w/2+.05),0,f*fh+4.0),(.3,2.4,2.9),WHITE(),.07);g.box((q*(w/2+.17),0,f*fh+4.0),(.16,1.9,2.4),WIN(),.03)
     z=H+.45
     if style=="gable":
         h=w*.42;g.prism((0,0,z),w-.2,d-.1,h-.3,W);a=math.degrees(math.atan2(h,w/2));L=math.hypot(h,w/2)+1.0
@@ -145,7 +146,7 @@ def tree(col,loc,k=1,kind=0,seed=0):
         for x,y,z,s in((0,0,5.2,4.4),(1.2,.3,6.8,2.9),(-1.2,-.3,6.6,2.7)):g.box((x*k,y*k,z*k),(s*k,s*k,s*.8*k),C,.55*k,rot=(0,0,R.uniform(0,40)))
     return g.make("Tree",col,loc,R.uniform(0,360))
 def lamp(col,loc,lit=False):
-    g=Mesh();M=mat("30455C",.45);g.cyl((0,0,.4),.55,.8,M,12);g.cyl((0,0,4.8),.16,8.4,M,10);g.box((0,0,9.1),(1.0,1.0,.25),M,.05);g.box((0,0,9.9),(.95,.95,1.4),mat("FFE08A",.3,emit=5 if lit else .6),.12);g.box((0,0,10.8),(1.4,1.4,.4),M,.1,top=.5);return g.make("Lamp",col,loc)
+    g=Mesh();M=mat("30455C",.45);g.cyl((0,0,.4),.55,.8,M,12);g.cyl((0,0,4.8),.16,8.4,M,10);g.box((0,0,9.1),(1.0,1.0,.25),M,.05);g.box((0,0,9.9),(.95,.95,1.4),mat("FFE08A",.3,emit=.6),.12);g.box((0,0,10.8),(1.4,1.4,.4),M,.1,top=.5);return g.make("Lamp",col,loc)
 def pole(col,loc):
     g=Mesh();W=mat("7A5134",.9,var=.1);g.cyl((0,0,8),.32,16,W,12,top=.8);g.box((0,0,14.6),(6,.32,.36),W,.05)
     for x in(-2.6,-1.3,1.3,2.6):g.cyl((x,0,15),.14,.5,mat("9FD8E8",.3),8)
@@ -209,7 +210,11 @@ class Town:
         for q,y in((-1,-3),(1,28)):g.cyl((q*8.8,y,1.2),.55,2.0,mat("E63946",.4,coat=.4),14);g.ball((q*8.8,y,2.35),(.55,.55,.45),mat("E63946",.4,coat=.4),14);g.cyl((q*8.8,y,1.6),.25,1.6,mat("FFC83D",.35,metal=.8),10,rot=(0,90))
         g.box((13.2,-6,2.0),(1.9,1.7,2.8),mat("2F6FDE",.4,coat=.4),.3);g.box((12.24,-6,2.7),(.1,1.1,.22),DARK(),.03);g.make("Street",C);s.light(time)
     def light(s,time):
-        sc=bpy.context.scene;w=bpy.data.worlds.new("Sky");sc.world=w;w.use_nodes=True;t=w.node_tree;b=t.nodes["Background"]
-        top,low,st,sun,en,rot={"day":("3FA0F5","CFEFFF",1.0,"FFF0D2",4.2,(48,0,-38)),"sunset":("5B5FC7","FFB27A",.8,"FF9F55",4.0,(74,0,-52)),"night":("0B1238","33488F",.55,"8FA8FF",.9,(50,0,35)),"storm":("3B4356","77839A",.6,"B9C6DD",.7,(40,0,20))}[time]
-        c=t.nodes.new("ShaderNodeTexCoord");x=t.nodes.new("ShaderNodeSeparateXYZ");q=t.nodes.new("ShaderNodeValToRGB");e=q.color_ramp.elements;e[0].position,e[1].position=.0,.42;e[0].color,e[1].color=srgb(low),srgb(top);t.links.new(c.outputs["Generated"],x.inputs[0]);t.links.new(x.outputs[2],q.inputs[0]);t.links.new(q.outputs[0],b.inputs[0]);b.inputs[1].default_value=st
-        l=bpy.data.lights.new("Sun",'SUN');l.color=srgb(sun)[:3];l.energy=en;l.angle=r(1.5);s.sun=bpy.data.objects.new("Sun",l);s.col.objects.link(s.sun);s.sun.rotation_euler=[r(a) for a in rot];sc.view_settings.view_transform='Standard';sc.view_settings.exposure=-.12
+        """day, sunset, night or storm; can change from shot to shot"""
+        sc=bpy.context.scene;s.time=time;top,low,st,sun,en,rot={"day":("3FA0F5","CFEFFF",1.0,"FFF0D2",4.2,(48,0,-38)),"sunset":("5B5FC7","FFB27A",.8,"FF9F55",4.0,(74,0,-52)),"night":("0B1238","33488F",.75,"8FA8FF",1.2,(50,0,35)),"storm":("3B4356","77839A",.7,"B9C6DD",.9,(40,0,20))}[time]
+        if not hasattr(s,"ramp"):
+            w=bpy.data.worlds.new("Sky");sc.world=w;w.use_nodes=True;t=w.node_tree;s.bg=t.nodes["Background"];c=t.nodes.new("ShaderNodeTexCoord");x=t.nodes.new("ShaderNodeSeparateXYZ");q=t.nodes.new("ShaderNodeValToRGB");s.ramp=q.color_ramp.elements;s.ramp[0].position,s.ramp[1].position=.0,.42
+            t.links.new(c.outputs["Generated"],x.inputs[0]);t.links.new(x.outputs[2],q.inputs[0]);t.links.new(q.outputs[0],s.bg.inputs[0]);l=bpy.data.lights.new("Sun",'SUN');l.angle=r(1.5);s.sun=bpy.data.objects.new("Sun",l);s.col.objects.link(s.sun);sc.view_settings.view_transform='Standard'
+        s.ramp[0].color,s.ramp[1].color=srgb(low),srgb(top);s.bg.inputs[1].default_value=st;sc.world.color=[.35*a+.65*b for a,b in zip(srgb(low)[:3],srgb(top)[:3])];sc.view_settings.exposure=(dict(day=.75,sunset=.45,night=-.25,storm=.1)[time] if sc.render.engine=='BLENDER_WORKBENCH' else -.12);s.sun.data.color=srgb(sun)[:3];s.sun.data.energy=en;s.sun.rotation_euler=[r(a) for a in rot]
+        on=time!="day";c=srgb("FFD66B") if on else srgb("7FD0F6");m=WIN();b=m.node_tree.nodes["Principled BSDF"];m.diffuse_color=c;b.inputs["Base Color"].default_value=c;b.inputs["Emission Color"].default_value=c;b.inputs["Emission Strength"].default_value=1.6 if on else 0
+        mat("FFE08A",.3,emit=.6).node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value=5 if on else .6

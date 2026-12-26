@@ -39,7 +39,8 @@ def _(s):s.place("yard");s.home.scale=(1,1,1);s.p("mattress",0,2.2,0,rz=90);s.a(
 @shot(15,8,"creak@.4")
 def _(s):s.place("yard");s.home.scale=(1,1,1);q=step(s.t,.3,1.6);s.p("mattress",0,2.6,.1+1.0*q,rx=-34*q);s.a("Leo",0,-1.9,180,"front headdown",fL=40+40*q,fR=40+40*q,cx=30-20*q);s.light(0,2,1,300,"FF6B4A");s.view(0,-.4,2.4,12,az=155,el=6,push=.8) if 0 else s.view(.6,0,2.6,13,az=52,el=8,push=.82)
 @shot(15,9,"paper@.3")
-def _(s):s.place("yard");s.home.scale=(1,1,1);f=s.a("Leo",0,-1,0,"hold headdown",nx=16);s.on(f,"chest","note",(0,-1.45,.9),(-20,0,0),1.2);s.view(0,-1,3.2,8,el=2,push=.8)
+def _(s):
+    s.place("yard");s.home.scale=(1,1,1);f=s.a("Leo",0,-1,0,"hold headdown",nx=16);s.p("note",0,-2.6,2.75,rx=-14,sc=1.5);s.text("THANKS FOR",0,-2.72,3.05,.32,"22242C",rx=76);s.text("THE FOOD",0,-2.88,2.5,.32,"22242C",rx=76);s.view(0,-1,3.4,8.5,el=4,push=.8)
 @shot(15,10,"growl@1.2 hit@2")
 def _(s):
     s.place("yard");s.home.scale=(1,1,1);q=step(s.t,.9,2.0);s.p("mattress",0,1.6,0);s.p("bigmouth",0,1.6,0,sc=(1,1,max(.02,q)));s.p("mattresstop",0,1.8,1.05+1.7*q,rx=20*q,sc=(1,1,.8));s.p("tongue",0,1.4-1.0*q,.9);s.p("eyes",0,-1.9,3.0+1.5*q,sc=(3.2,1,2.4*q+.001))
@@ -75,21 +76,23 @@ def _(s):
     k=int(s.t*3.5)
     if s.u>.5 and s.town.time!="night":s.town.light("night")
     rain(s,0,-10,110,20,18)
-    for i in range(7):q=pop(s.t,.9+i*.13);s.p("eyes",(-10.5,9.8,-6,12,-13,5.6,0)[i],(8,14,30,34,44,50,64)[i],(3,4.5,5.5,8,11,7,9)[i],sc=(1.6+.4*(i%3))*q+.001)
+    for i in range(7):q=pop(s.t,.7+i*.09,.25);z=(6,7,6.5,9,8,12,10)[i];s.p("eyes",(-4.4,4.6,-.4,-7,6.8,-2.6,3.4)[i],(12,16,26,34,40,52,62)[i],z*.72,sc=(4.6,5,6,8,8.5,12,13)[i]*q+.001)
     s.view(0,0,5.5,24,el=4,push=.9)
 @shot(16,7,"creak@.4","storm")
 def _(s):
-    s.place("yard");s.home.scale=(1,1,1);rain(s,0,-4);s.a("Mia",-2.6,3.4,0,"tense");s.a("Monster",-1.2,-6.2,180,"",cx=16);s.light(-2.6,5,4,900,"FFC46B");s.view(-1.6,0,4.6,20,az=0,el=2,push=.92)
+    s.place("yard");s.home.scale=(1,1,1);rain(s,0,-4);s.a("Mia",-2.6,3.4,0,"tense look-up");s.a("Monster",2.1,-4.6,165,"",cx=14,size=.95);s.light(-2.6,1,4,900,"FFC46B");s.view(-.9,0,4.4,19,az=-14,el=1,push=.9)
 def umb(s):
     s.place("yard");s.home.scale=(1,1,1);rain(s)
 @shot(16,8,"pop@.7","storm")
 def _(s):umb(s);q=pop(s.t,.4,.4);f=s.a("Mia",0,0,0,"look-up happy",fR=165*min(1,q),eR=4);p=f.J["handR"].translation-s.O;s.p("umbrella",p.x,p.y,p.z-.2,sc=(q+.01,q+.01,1));s.view(0,0,4.2,11.5,el=-4,push=.76)
 def mon(s,do,**k):
-    umb(s);f=s.a("Mia",-2.0,-.6,28,"look-up happy",fR=0,oL=0,fL=168,eL=4);p=f.J["handL"].translation-s.O;s.p("umbrella",.2,.1,5.0,ry=0,sc=(1.35,1.35,1.0));link(s,"rope",f.J["handL"].translation,s.O+Vector((.2,.1,6.5)));return s.a("Monster",1.7,.8,-24,do,size=1.35,dz=-.75,lL=60,kL=88,lR=60,kR=88,fL=50,fR=50,eL=95,eR=95,tL=-50,tR=-50,**k)
+    umb(s);f=s.a("Mia",-2.0,-.6,28,"look-up happy",fR=0,oL=0,fL=168,eL=4);p=f.J["handL"].translation-s.O;s.p("umbrella",.2,.1,5.6,ry=0,sc=(1.35,1.35,.8));link(s,"rope",f.J["handL"].translation,s.O+Vector((.2,.1,6.4)));return s.a("Monster",1.7,.8,-24,do,size=.9,dz=-.5,lL=60,kL=88,lR=60,kR=88,fL=50,fR=50,eL=95,eR=95,tL=-50,tR=-50,**k)
 @shot(16,9,"thump@.4 squeak@1.6","storm")
-def _(s):q=step(s.t,1.2,1.8);mon(s,"angry" if q<.5 else "scared");s.view(.2,0,4.0,15,az=-6,el=2,push=.85)
+def _(s):
+    q=step(s.t,1.2,1.8);mon(s,"angry" if q<.5 else "scared");s.view(.2,0,4.0,17,az=-4,el=2,push=.88)
 @shot(16,10,"","storm")
-def _(s):mon(s,"sad talk",blink=0);s.view(1.0,0,4.4,9.5,az=-10,el=1,push=.85)
+def _(s):
+    mon(s,"sad talk",blink=0);s.view(.9,0,4.6,13,az=-8,el=1,push=.8)
 @shot(16,11,"growl@.2 hit@.7","storm")
 def _(s):
     s.crane;s.cars(False);rain(s,0,0,120,22,20);f=s.a("Mia",-1.4,0,20,"look-up");s.a("Monster",2.0,.6,-10,"look-up scared",size=1.35,dz=-.6,lL=60,kL=88,lR=60,kR=88);s.p("umbrella",-.2,.1,4.6,sc=1.3);s.p("colossus",0,104,-46+46*ease(s.t/1.4),sc=1.35);s.view(0,2,3.4,13,el=-4,to=(0,0,9),push=1.7,rise=6,lens=26)
@@ -147,7 +150,7 @@ def _(s):pole(s);poster(s,0,0,4.6,sc=1.4);v=600-int(s.t);clockt(s,0,-.18,3.15,v/
 @shot(18,2,"laugh@.4 paper@1")
 def _(s):pole(s,1.6,1.2);f=s.a("Baker",-1.0,0,-15,"laugh",fR=0,fL=80,eL=20);s.t<.9 and poster(s,1.6,.7,4.6);s.t>=.9 and s.on(f,"handL","paper",(0,-.3,-.4),(0,30*sin(s.t*9),0));clockt(s,1.6,.5,7.0,-1 if 0 else 0,0,.7);s.view(.2,0,3.9,13,el=2,push=.88)
 @shot(18,3,"creak@.4 sad@1")
-def _(s):s.place("pinkroom");s.p("bigdoor",3,5.8,0);s.a("Baker",-1.5,1.4,60,"sad shrug");s.a("Mom#w",1.7,1.4,-40,"pointback happy",fR=0,oL=70);s.text("SIR?",1.7,0,6.6,.8*pop(s.t,.5)+.001);s.view(0,1,4.0,13,el=3,push=.72,crash=.3,snap=.15)
+def _(s):s.place("pinkroom");s.p("bigdoor",3,5.8,0);s.a("Baker",-1.5,1.4,60,"sad shrug");s.a("Mom#w",1.7,1.4,-40,"pointback happy",fR=0,oL=70);s.text("SIR?",.9,0,6.5,.75*pop(s.t,.5)+.001);s.view(0,1,4.0,13,el=3,push=.72,crash=.3,snap=.15)
 @shot(18,4,"honk@.3 sad@1.4")
 def _(s):x=4-s.t*5.2;s.p("car3",x,2,0,rz=-90);s.a("Mayor",x+.3,2,-90,"sit cry",z=.9,size=.85);s.p("tumbleweed",-4+s.t*2.2,-2,.75+.3*abs(sin(s.t*5)),ry=s.t*200);s.view(0,0,3,15,el=5)
 @shot(18,5,"hit@.5")
@@ -169,7 +172,7 @@ def _(s):
 @shot(18,10,"hello@.4 hello@1.2 hello@2")
 def _(s):
     for i in range(3):x=-3.6+i*3.6;s.a(f"E{i*2}",x-1.0,(i%2)*2.4,70,"offer happy talk",tt=i);s.a(f"E{i*2+1}",x+1.0,(i%2)*2.4,-70,"offer shrug talk" if i else "offer happy",tt=i)
-    for i in range(3):s.text("HI, I'M...?",-3.4+i*3.4,(i%2)*2.4,6.3+.4*(i%2),.42*pop((s.t+i*.4)%1.5,.1))
+    for i in range(3):s.text("HI, I'M...?",-3.4+i*3.4,(i%2)*2.4,6.3+.4*(i%2),.62*pop((s.t+i*.4)%1.5,.1),"E63946")
     s.view(0,0,3.6,18,el=5,push=.86)
 @shot(18,11,"tick@.5")
 def _(s):pole(s);s.p("poster",0,0,4.4,rz=180,sc=1.4);s.view(0,0,4.4,12,el=1,push=.7)
@@ -225,15 +228,15 @@ def _(s):
     s.view(0,0,3.6,13,el=1,push=.72,crash=.3)
 @shot(20,3,"whoosh@.4 zap@1.8 ding@2.8")
 def _(s):
-    if s.u<.42:x=-9+s.t*11;f=s.a("Mom",x,1,90,"fly",z=4,hx=78);s.p("bag",x-.4,.8,3.0,sc=1.1);s.view(x*.55,0,5.4,15,el=2)
+    if s.u<.42:x=-6+s.t*5.5;f=s.a("Mom",x,1,90,"fly",z=4,hx=78);s.p("bag",x-.4,.8,3.0,sc=1.1);s.view(x*.8,0,5.0,16,el=2)
     else:
         s.place("diner");s.p("counter",0,-1.8,0,sc=(.8,.8,.85));f=s.a("Grandpa",0,1,0,"angry headdown",nx=20);[s.p("toast",q*.9,-1.9,3.1+.25*abs(sin(s.t*9))*(s.u>.85)) for q in(-1,1)]
         if s.u<.85:[link(s,"laser",f.J["head"]@Vector((q*.29,-.66,.72)),s.O+Vector((q*.9,-1.9,3.3))) for q in(-1,1)]
         s.view(0,0,3.9,11,el=6,push=.85)
 @shot(20,4,"sad@.8")
-def _(s):f=s.a("Leo",0,0,0,"flat hold",fL=30,eL=20,fR=70,eR=50);s.p("trophy",0,-1.75,2.85,sc=.9);f.J;s.view(0,0,3.3,9,el=1,push=.6)
+def _(s):f=s.a("Leo",0,0,0,"flat hold",fL=30,eL=20,fR=70,eR=50);s.p("trophy",0,-1.6,2.15,sc=.7);f.J;s.view(0,0,3.3,9,el=1,push=.6)
 @shot(20,5,"rise@.1 honk@.7")
-def _(s):s.place("square");s.O=s.O+Vector((0,-6,0));villain(s,-2.6,4,20,"front angry");q=ease(max(0,s.t-.4)/(s.d-.4));s.p("bus",1.2*(1-q),2-9.0*q,5.5+2.5*sin(q*pi)-1.8*q,rx=s.t*50,ry=s.t*35,sc=.72);s.view(0,2,4.4,17,el=1,roll=12,push=.92)
+def _(s):s.place("square");s.O=s.O+Vector((0,-6,0));villain(s,-2.6,4,20,"front angry");q=ease(max(0,s.t-.4)/(s.d-.4));s.p("bus",1.2*(1-q),2-5.5*q,5.5+2.5*sin(q*pi)-1.2*q,rx=s.t*50,ry=s.t*35,sc=.72);s.view(0,2,4.4,17,el=1,roll=12,push=.92)
 @shot(20,6)
 def _(s):s.a("Leo",0,0,0,"front scared",fL=100,fR=100,blink=step(s.t,.1,.3));s.view(0,0,3.2,8.5,el=-8,push=.8)
 @shot(20,7,"powerdown@.05 crash@.85 honk@1.2")

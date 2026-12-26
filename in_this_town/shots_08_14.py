@@ -83,7 +83,7 @@ def _(s):
 def _(s):q=max(0,(s.t-s.d*.7)/2.2);sink(s,"Mia",0,0,q,"smirk talk" if s.u<.7 else "grin");s.view(0,0,3.6,6.5,el=2,push=.62)
 @shot(9,8,"whoosh@.2 whoosh@.8")
 def _(s):
-    s.O=Vector((-900,-900,0));v=s.t*16;R_=random.Random(2)
+    s.noblob=True;s.O=Vector((-900,-900,0));v=s.t*16;R_=random.Random(2)
     for i in range(8):z=((i*8+v)%64)-32;s.p("soil" if i%2 else "soil2",0,5,z)
     for i in range(22):s.p("gem",R_.uniform(-7,7),4.2,((R_.uniform(0,40)+v)%40)-20,ry=i*31,sc=R_.uniform(.6,1.4))
     s.a("Mia",0,0,s.t*70,"flail laugh",rx=sin(s.t*3)*25);s.light(0,-6,3,900);s.view(0,0,2.6,11,el=2,push=.9)
@@ -217,7 +217,7 @@ def _(s):
 # ============ 13 Eleven Votes
 @shot(13,0,"click@1.4 click@2 click@2.6 growl@3","night")
 def _(s):
-    s.crane((0,-26,10),(0,30,7));q=pop(s.t,2.6);s.p("eyes",0,117.4,20.8,sc=(5*q+.001,1,5*q+.001))
+    s.crane((0,-26,10),(0,30,7));q=pop(s.t,2.6);s.p("eyes",0,84,31,sc=(17*q+.001,1,15*q+.001))
     for i in range(5):s.a(f"E{i}",-5+i*2.4,-2+i*3,180,"run shock",z=0)
 @shot(13,1,"thump@.4")
 def _(s):s.place("square");z=2.1+3*max(0,1-s.t/.35)**2;s.p("table",0,0,0);s.p("ballotbox",0,0,z);s.text("VOTE",0,-.95,z+.95,.75);crowd(s,5,-5,5,2.6,4.2,"tense/scared/angry",0);s.view(0,0,3.4,13,el=-1,push=.85,shake=.12*max(0,1-abs(s.t-.4)*5))

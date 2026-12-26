@@ -89,11 +89,11 @@ class Stage:
         s.town.col.hide_render=s.cam.location.y<-250
         if s.sc.render.engine=='BLENDER_WORKBENCH': # cheap soft shadow under every figure, previews only
             for f in s.figs.values():
-                if f.on and not f.shadow:
+                if f.on and not f.shadow and not s.noblob:
                     v=f.J["hips"].translation;g=s.O.z+.1;h=v.z-g
                     if 0<h<6:o=s._o("blob",lambda:s._new("blob"),s.pr);k=f.size*(1.25-.12*h);o.matrix_world=T((v.x,v.y,g))@Matrix.Diagonal((k,k*.8,1,1))
     def draw(s,n,k,t,d):
-        f,w=SHOTS[n,k];s.over=[];s.begin(n,k,t,d,w);f(s);s.finish();q=s.cam.rotation_euler.to_matrix().to_4x4()
+        f,w=SHOTS[n,k];s.over=[];s.noblob=False;s.begin(n,k,t,d,w);f(s);s.finish();q=s.cam.rotation_euler.to_matrix().to_4x4()
         for h,b,c,z in s.over:s.text(b,0,0,0,z,c,M=T(h)@q,emit=1)
 def timing(n):j=json.load(open(f"{HERE}/voice/story{n:02d}.json"));return j["shots"],j["duration"]
 def frame(S,n,t):

@@ -93,7 +93,7 @@ def _wallroom(s,O,wall,floor,W=18,D=13,H=14,win=True,trim=WH):
     if win:window(g,-W*.27,D/2-.2,6,3.4,3.6)
     g.make("Room",s.col,O)
 def place(s,name,i):
-    O=(0,-400-60*i,0)
+    O=(i*400,-700,0)
     if name=="street":return(0,0,0)
     if name=="hall":return(0,99,1.3)
     if name=="square":return(0,86,.1)

@@ -103,7 +103,7 @@ def _(s):
     s.view(0,0,3,11,az=-14,orb=30,el=7)
 @shot(3,7,"bell@.2","night")
 def _(s):
-    s.place("hall");num(s,s.a("Leo",0,-9,0,"tense",nomouth=1),100,size=.9,dz=-.2);s.p("clock",0,18.2,19.5,sc=1.75);s.p("hand",0,18.1,19.5,ry=-1,sc=(2,1,1.3));s.p("hand",0,18.0,19.5,ry=-6,sc=(1.6,1,1.9));s.view(0,-8,4.6,13,el=-15,lens=26,push=.92);s.light(0,-14,6,900)
+    s.place("hall");num(s,s.a("Leo",0,-9,0,"tense",nomouth=1),100,size=.9,dz=-.2);s.p("clock",0,16.6,19.3,sc=1.75);s.p("hand",0,15.9,19.3,ry=-1,sc=(2.4,1,1.2));s.p("hand",0,15.7,19.3,ry=-6,sc=(1.8,1,1.8));s.view(0,-8,4.6,13,el=-15,lens=26,push=.92);s.light(0,-14,6,900)
 @shot(3,8,"thump@.3 thump@.7 thump@1.1 thump@1.5","night")
 def _(s):y=-s.t*7;num(s,s.a("Leo",0,y,0,"run",nomouth=1),100,size=.9);s.view(0,y,2.8,9.5,az=22,el=4,orb=-20);s.light(2,y-6,6,900)
 @shot(3,9,"creak@.4 thump@1 thump@1.6","night")
@@ -148,7 +148,7 @@ def _(s):
 @shot(4,6,"thump@.3 thump@.9")
 def _(s):y=-s.t*2.2;s.a("Mia",0,y,0,"walk");s.view(0,y,.9,5.2,az=35,el=6,shift=-.05)
 def bridge(s):
-    s.O=Vector((2500,-700,30))
+    s.O=Vector((-1500,-700,30))
     if not hasattr(s,"_br"):
         s._br=1;g=Mesh();g.box((0,0,-30),(300,300,1),mat("3FA7E0",.2,coat=.5),.02)
         for q in(-1,1):g.box((q*24,10,-17),(18,90,33),mat("7BC950",.9,var=.1,scale=.2),1.5)
@@ -233,7 +233,7 @@ def _(s):
     store(s);f=s.a("Mayor",-2.4,-2.6,150,"point talk scared");s.p("soup",.9,-.4,2.65,sc=1.2);s.on(f,"head","sweat",(-.62,.1,.7-(s.t*.5)%.5));s.view(-.6,0,4.0,14,az=20,el=8,push=.9)
 @shot(6,3,"buzz@.4 sad@1.4")
 def _(s):
-    store(s,0,"serve dead");s.a("Mayor",-2.4,-2.6,120,"cry");s.p("soup",.9+3.2*step(s.t,.7,1.8),-.4,2.65,sc=1.2);s.view(-.4,0,4.1,13,az=16,el=6,push=.78,crash=.35,snap=.2)
+    store(s,0,"serve dead");s.a("Mayor",-1.7,-2.4,135,"cry");s.p("soup",.9+3.2*step(s.t,.7,1.8),-.4,2.65,sc=1.2);s.view(-.2,0,4.1,15,az=10,el=6,push=.88,crash=.35,snap=.2)
 @shot(6,4,"yawn@1.2")
 def _(s):
     store(s,0,"flat" if s.t<1.4 else "",True);s.figs["Cashier"].on;f=s.a("Grandpa",0,-3.2,180,"kneel wide talk");s.p("scroll",-1.2,-3.6,3.6,rz=20);s.p("paperroll",-1.2,-3.6,.1);s.t>1.3 and s.a("Cashier",0,2.1,0,"sleep",open=.9,z=.3,nx=-18);s.view(0,-1,3.6,11,az=-30,el=9,roll=8,orb=12)
@@ -260,7 +260,7 @@ def _(s):
     store(s,0,"offer happy" if s.u<.5 else "walk happy",s.u<.0);f=s.a("Leo",1.8 if s.u>.5 else 1.6,-2.8 if s.u<.5 else 2.1,180 if s.u<.5 else 0,"offer happy" if s.u<.5 else "wide-eyes",z=0 if s.u<.5 else 1);s.u>.5 and s.on(f,"chest","apron",(0,0,.6));s.u<.5 and s.p("apron",.6,-.6,3.6);s.view(.8,0,4,11.5,az=-18,el=7,push=.9)
 @shot(6,11,"buzz@.9 hit@1.2")
 def _(s):
-    f=store(s,0,"dead" if s.t>.6 else "grin",True,"Leo");s.a("Mayor",-2.6,-2.5,140,"point talk grin");s.view(-.4,2,4.5,13,az=14,el=2,push=.62,crash=.45,snap=.5)
+    f=store(s,0,"dead" if s.t>.6 else "grin",True,"Leo");s.a("Mayor",-1.9,-2.3,150,"point talk grin");s.view(-.2,2,4.4,15,az=8,el=3,push=.92,crash=.45,snap=.5)
 # ============ 7 Pepper
 def spark(s,x,y,z,n=8,w=2,seed=1):
     R_=random.Random(seed)
